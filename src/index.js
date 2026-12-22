@@ -37,8 +37,10 @@ function preveri(b) {
 }
 
 async function obvesti(env, n) {
-  const kljuc = env.RESEND_API_KEY?.trim(), naslov = env.OBVESTILA_NA?.trim();
-  if (!kljuc || !naslov) throw new Error(`Manjka ${[!kljuc && "RESEND_API_KEY", !naslov && "OBVESTILA_NA"].filter(Boolean).join(", ")}`);
+  const kljuc = env.RESEND_API_KEY?.trim();
+  const naslov = await env.DB.prepare("SELECT vrednost FROM nastavitve WHERE kljuc = 'obvestila_na'").first("vrednost");
+  if (!kljuc) throw new Error("Manjka RESEND_API_KEY");
+  if (!naslov) throw new Error("Manjka naslov obvestila_na v tabeli nastavitve");
   const skupaj = n.postavke.reduce((s, p) => s + p.kolicina, 0);
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
