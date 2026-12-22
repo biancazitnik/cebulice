@@ -37,18 +37,19 @@ function preveri(b) {
 }
 
 async function obvesti(env, n) {
-  if (!env.RESEND_API_KEY || !env.OBVESTILA_NA) return false;
+  const kljuc = env.RESEND_API_KEY?.trim(), naslov = env.OBVESTILA_NA?.trim();
+  if (!kljuc || !naslov) throw new Error(`Manjka ${[!kljuc && "RESEND_API_KEY", !naslov && "OBVESTILA_NA"].filter(Boolean).join(", ")}`);
   const skupaj = n.postavke.reduce((s, p) => s + p.kolicina, 0);
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {
-      authorization: `Bearer ${env.RESEND_API_KEY}`,
+      authorization: `Bearer ${kljuc}`,
       "content-type": "application/json",
       "idempotency-key": n.id,
     },
     body: JSON.stringify({
       from: "Čebulice <onboarding@resend.dev>",
-      to: [env.OBVESTILA_NA],
+      to: [naslov],
       subject: `Novo povpraševanje: ${n.ime} ${n.priimek}`,
       text: `${n.ime} ${n.priimek} želi:\n\n` +
         n.postavke.map((p) => `${p.kolicina} × ${p.izdelek.ime}`).join("\n") + `\n\nSkupaj: ${skupaj}`,
@@ -57,8 +58,7 @@ async function obvesti(env, n) {
         `</table><p>Skupaj: ${skupaj}</p>`,
     }),
   });
-  if (!r.ok) console.error("Obvestilo ni bilo poslano", r.status);
-  return r.ok;
+  if (!r.ok) throw new Error(`Resend ${r.status}: ${(await r.text()).slice(0, 300)}`);
 }
 
 async function oddaj(req, env) {
@@ -87,10 +87,13 @@ async function oddaj(req, env) {
       ponudba: await trenutnaPonudba(env) }, 409);
   }
 
+  // Povpraševanje je shranjeno, zato napaka pri mailu ne sme ustaviti oddaje. Razlog ostane v bazi.
+  let napaka = null;
+  try { await obvesti(env, n); } catch (e) { napaka = String(e?.message || e); console.error("Obvestilo ni bilo poslano:", napaka); }
   try {
-    if (await obvesti(env, n))
-      await env.DB.prepare("UPDATE povprasevanja SET mail_poslan = 1 WHERE id = ?").bind(n.id).run();
-  } catch (e) { console.error("Obvestilo ni bilo poslano", e); }
+    await env.DB.prepare("UPDATE povprasevanja SET mail_poslan = ?, mail_napaka = ? WHERE id = ?")
+      .bind(napaka ? 0 : 1, napaka, n.id).run();
+  } catch (e) { console.error(e); }
   return json({ ok: true });
 }
 
