@@ -1,0 +1,1 @@
+{"name":"cebulice","private":true,"type":"module","scripts":{"dev":"wrangler dev","deploy":"wrangler deploy","predogled":"node predogled.mjs"},"devDependencies":{"wrangler":"^4"}}

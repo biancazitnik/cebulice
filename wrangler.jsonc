@@ -1,0 +1,9 @@
+{
+  "name": "cebulice",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "d1_databases": [{ "binding": "DB", "database_name": "cvetlice", "database_id": "30f1bbf6-80f4-428d-bba1-2aef5af1b8c3", "migrations_dir": "migrations" }],
+  "observability": { "enabled": true }
+  // Skrivnosti, vpisani v Cloudflare: RESEND_API_KEY in OBVESTILA_NA
+}
