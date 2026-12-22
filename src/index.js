@@ -4,6 +4,8 @@ const json = (data, status = 200) =>
   Response.json(data, { status, headers: { "cache-control": "no-store" } });
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
+const paketov = (n) => `${n} ${["paketov", "paket", "paketa", "paketi", "paketi"][n % 100] || "paketov"}`;
+
 const ZASEDENO = `SELECT COALESCE(SUM(p.kolicina), 0) FROM postavke p
   JOIN povprasevanja n ON n.id = p.povprasevanje_id WHERE n.preklicano = 0`;
 
@@ -41,7 +43,7 @@ async function obvesti(env, n) {
   const naslov = await env.DB.prepare("SELECT vrednost FROM nastavitve WHERE kljuc = 'obvestila_na'").first("vrednost");
   if (!kljuc) throw new Error("Manjka RESEND_API_KEY");
   if (!naslov) throw new Error("Manjka naslov obvestila_na v tabeli nastavitve");
-  const skupaj = n.postavke.reduce((s, p) => s + p.kolicina, 0);
+  const skupaj = `${paketov(n.postavke.reduce((s, p) => s + p.kolicina, 0))}, čebulic: ${n.postavke.reduce((s, p) => s + p.kolicina * p.izdelek.vPaketu, 0)}`;
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {
@@ -54,9 +56,9 @@ async function obvesti(env, n) {
       to: [naslov],
       subject: `Novo povpraševanje: ${n.ime} ${n.priimek}`,
       text: `${n.ime} ${n.priimek} želi:\n\n` +
-        n.postavke.map((p) => `${p.kolicina} × ${p.izdelek.ime}`).join("\n") + `\n\nSkupaj: ${skupaj}`,
+        n.postavke.map((p) => `${paketov(p.kolicina)}: ${p.izdelek.ime} (po ${p.izdelek.vPaketu} v paketu)`).join("\n") + `\n\nSkupaj: ${skupaj}`,
       html: `<p><b>${esc(n.ime)} ${esc(n.priimek)}</b> želi:</p><table cellpadding="6">` +
-        n.postavke.map((p) => `<tr><td align="right"><b>${p.kolicina}</b></td><td>${esc(p.izdelek.ime)}</td></tr>`).join("") +
+        n.postavke.map((p) => `<tr><td align="right"><b>${paketov(p.kolicina)}</b></td><td>${esc(p.izdelek.ime)} (po ${p.izdelek.vPaketu} v paketu)</td></tr>`).join("") +
         `</table><p>Skupaj: ${skupaj}</p>`,
     }),
   });
@@ -85,7 +87,7 @@ async function oddaj(req, env) {
   } catch (e) {
     if (await obstaja()) return json({ ok: true });
     if (!/CHECK/i.test(String(e?.message))) throw e;
-    return json({ napaka: "Nekaj čebulic je medtem pošlo. Količine v košarici smo prilagodili, preverite jih in oddajte znova.",
+    return json({ napaka: "Nekaj paketov je medtem pošlo. Količine v košarici smo prilagodili, preverite jih in oddajte znova.",
       ponudba: await trenutnaPonudba(env) }, 409);
   }
 

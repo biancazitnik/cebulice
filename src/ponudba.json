@@ -1,16 +1,16 @@
 {
   "izdelki": [
-    {"id": "tulipan-flaming-flag", "ime": "Tulipan 'Flaming Flag'", "opis": "Bel z vijoličnimi plameni. Cveti aprila, visok 40 cm.", "zaloga": 1, "slika": "slike/tulipan-flaming-flag.jpg"},
-    {"id": "tulipan-gudoshnik-double", "ime": "Tulipan 'Gudoshnik Double'", "opis": "Pozen, polnocveten, živo rdečih odtenkov. Cveti aprila in maja, visok 55 cm.", "zaloga": 5, "slika": "slike/tulipan-gudoshnik-double.jpg"},
-    {"id": "tulipan-grand-perfection", "ime": "Tulipan 'Grand Perfection'", "opis": "Sprva kremno rumen, pozneje bel, s krvavo rdečimi plameni. Cveti aprila in maja, visok 45 cm.", "zaloga": 2, "slika": "slike/tulipan-grand-perfection.jpg"},
-    {"id": "tulipan-banja-luka", "ime": "Tulipan 'Banja Luka'", "opis": "Rumeno-rdeč Darwinov hibrid, opazen že od daleč. Cveti aprila in maja, visok 55 cm.", "zaloga": 2, "slika": "slike/tulipan-banja-luka.jpg"},
-    {"id": "tulipan-match", "ime": "Tulipan 'Match'", "opis": "Nenavaden, dvobarven: rdeč in kremno bel. Cveti aprila, visok 40 cm.", "zaloga": 8, "slika": "slike/tulipan-match.jpg"},
-    {"id": "hijacinta-pink-pearl", "ime": "Hijacinta 'Pink Pearl'", "opis": "Dišeča, rožnata, primerna tudi za korita. Cveti marca in aprila, visoka 20 cm.", "zaloga": 6, "slika": "slike/hijacinta-pink-pearl.jpg"},
-    {"id": "hijacinta-gipsy-princess", "ime": "Hijacinta 'Gipsy Princess'", "opis": "Dišeča, pastelno rumena, primerna tudi za korita. Cveti aprila in maja, visoka 20 cm.", "zaloga": 4, "slika": "slike/hijacinta-gipsy-princess.jpg"},
-    {"id": "vrtni-zafrani", "ime": "Vrtni žafran, mešanica barv", "opis": "Pisan znanilec pomladi, tudi za korita in lonce. Cveti marca in aprila, visok 15 cm.", "zaloga": 3, "slika": "slike/vrtni-zafrani.jpg"},
-    {"id": "okrasni-cesen-bigball", "ime": "Okrasni česen 'Bigball Mix'", "opis": "Mešanica z velikanskimi cvetovi. Cveti maja in junija, visok 90 do 125 cm.", "zaloga": 18, "slika": "slike/okrasni-cesen-bigball.jpg"},
-    {"id": "okrasni-cesen-violet-dreams", "ime": "Okrasni česen 'Violet Dreams'", "opis": "Mešanica treh vrst v vijolični in beli. Cveti maja in junija, visok 80 do 90 cm.", "zaloga": 2, "slika": "slike/okrasni-cesen-violet-dreams.jpg"},
-    {"id": "puskinija", "ime": "Puškinija", "opis": "Trpežna pomladna cvetlica, bela s svetlo modrim vzorcem. Cveti marca, visoka 15 cm.", "zaloga": 3, "slika": "slike/puskinija.jpg"},
-    {"id": "snezni-ponos", "ime": "Snežni ponos (Chionodoxa)", "opis": "Modri cvetovi z belo sredino, dobro se razrašča. Cveti marca in aprila, visok 20 cm.", "zaloga": 1, "slika": "slike/snezni-ponos.jpg"}
+    {"id": "tulipan-flaming-flag", "ime": "Tulipan 'Flaming Flag'", "opis": "Bel z vijoličnimi plameni. Cveti aprila, visok 40 cm.", "zaloga": 1, "vPaketu": 5, "slika": "slike/tulipan-flaming-flag.jpg"},
+    {"id": "tulipan-gudoshnik-double", "ime": "Tulipan 'Gudoshnik Double'", "opis": "Pozen, polnocveten, živo rdečih odtenkov. Cveti aprila in maja, visok 55 cm.", "zaloga": 5, "vPaketu": 5, "slika": "slike/tulipan-gudoshnik-double.jpg"},
+    {"id": "tulipan-grand-perfection", "ime": "Tulipan 'Grand Perfection'", "opis": "Sprva kremno rumen, pozneje bel, s krvavo rdečimi plameni. Cveti aprila in maja, visok 45 cm.", "zaloga": 2, "vPaketu": 5, "slika": "slike/tulipan-grand-perfection.jpg"},
+    {"id": "tulipan-banja-luka", "ime": "Tulipan 'Banja Luka'", "opis": "Rumeno-rdeč Darwinov hibrid, opazen že od daleč. Cveti aprila in maja, visok 55 cm.", "zaloga": 2, "vPaketu": 5, "slika": "slike/tulipan-banja-luka.jpg"},
+    {"id": "tulipan-match", "ime": "Tulipan 'Match'", "opis": "Nenavaden, dvobarven: rdeč in kremno bel. Cveti aprila, visok 40 cm.", "zaloga": 8, "vPaketu": 5, "slika": "slike/tulipan-match.jpg"},
+    {"id": "hijacinta-pink-pearl", "ime": "Hijacinta 'Pink Pearl'", "opis": "Dišeča, rožnata, primerna tudi za korita. Cveti marca in aprila, visoka 20 cm.", "zaloga": 6, "vPaketu": 3, "slika": "slike/hijacinta-pink-pearl.jpg"},
+    {"id": "hijacinta-gipsy-princess", "ime": "Hijacinta 'Gipsy Princess'", "opis": "Dišeča, pastelno rumena, primerna tudi za korita. Cveti aprila in maja, visoka 20 cm.", "zaloga": 4, "vPaketu": 3, "slika": "slike/hijacinta-gipsy-princess.jpg"},
+    {"id": "vrtni-zafrani", "ime": "Vrtni žafran, mešanica barv", "opis": "Pisan znanilec pomladi, tudi za korita in lonce. Cveti marca in aprila, visok 15 cm.", "zaloga": 3, "vPaketu": 25, "slika": "slike/vrtni-zafrani.jpg"},
+    {"id": "okrasni-cesen-bigball", "ime": "Okrasni česen 'Bigball Mix'", "opis": "Mešanica z velikanskimi cvetovi. Cveti maja in junija, visok 90 do 125 cm.", "zaloga": 18, "vPaketu": 3, "slika": "slike/okrasni-cesen-bigball.jpg"},
+    {"id": "okrasni-cesen-violet-dreams", "ime": "Okrasni česen 'Violet Dreams'", "opis": "Mešanica treh vrst v vijolični in beli. Cveti maja in junija, visok 80 do 90 cm.", "zaloga": 2, "vPaketu": 15, "slika": "slike/okrasni-cesen-violet-dreams.jpg"},
+    {"id": "puskinija", "ime": "Puškinija", "opis": "Trpežna pomladna cvetlica, bela s svetlo modrim vzorcem. Cveti marca, visoka 15 cm.", "zaloga": 3, "vPaketu": 15, "slika": "slike/puskinija.jpg"},
+    {"id": "snezni-ponos", "ime": "Snežni ponos (Chionodoxa)", "opis": "Modri cvetovi z belo sredino, dobro se razrašča. Cveti marca in aprila, visok 20 cm.", "zaloga": 1, "vPaketu": 20, "slika": "slike/snezni-ponos.jpg"}
   ]
 }

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="sl"><head><meta charset="utf-8">
 <title>Izbor čebulic</title>
-<meta name="claude:search" content="Spletna stran za izbiro cvetličnih čebulic. Obiskovalec z gumboma plus in minus izbere količine, pregleda košarico ter z imenom in priimkom odda povpraševanje. Risba gredice s čebulicami pod zemljo, kartice cvetlic. Flower bulb shop, order form.">
+<meta name="claude:search" content="Spletna stran za izbiro cvetličnih čebulic. Obiskovalec z gumboma plus in minus izbere število paketov, pregleda košarico ter z imenom in priimkom odda povpraševanje. Risba gredice s čebulicami pod zemljo, kartice cvetlic. Flower bulb shop, order form.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;700&family=Figtree:wght@400;600&display=swap">
@@ -57,13 +57,13 @@ footer{background:var(--soil);color:#fbeaf2;padding-block:26px}
 #bar a{background:var(--pink);color:#fff;padding:10px 18px;border-radius:22px;text-decoration:none;font-weight:600}}
 @media(max-width:520px){#list{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}.step{gap:4px}.step button{width:44px;height:44px}.step input{width:auto;flex:1;height:44px;padding:0}h3{font-size:18px}}
 </style></head><body>
-<header><div class="in"><h1>Izberite svoje čebulice</h1><p>Z gumboma + in − določite, koliko čebulic želite, nato oddajte povpraševanje.</p></div>
+<header><div class="in"><h1>Izberite svoje čebulice</h1><p>Z gumboma + in − določite, koliko paketov želite, nato oddajte povpraševanje.</p></div>
 <svg id="bed" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg></header>
 <main class="in">
 <section aria-label="Ponudba"><p class="note" id="note" hidden></p><div id="list"><p>Nalagam ponudbo …</p></div></section>
 <aside id="cart" aria-label="Košarica">
 <div id="open"><div class="row"><h2>Košarica</h2><button class="text" id="clear" hidden>Izprazni</button></div>
-<p id="empty">Košarica je še prazna. Dodajte čebulice z gumbom +.</p><ul id="items"></ul><p class="sum" id="sum" aria-live="polite"></p>
+<p id="empty">Košarica je še prazna. Dodajte pakete z gumbom +.</p><ul id="items"></ul><p class="sum" id="sum" aria-live="polite"></p>
 <form id="form" novalidate><label>Ime<input id="ime" autocomplete="given-name" maxlength="60" required></label>
 <label>Priimek<input id="priimek" autocomplete="family-name" maxlength="60" required></label>
 <button class="send" id="send">Oddaj povpraševanje</button><p id="msg" role="alert"></p></form></div>
@@ -76,6 +76,7 @@ footer{background:var(--soil);color:#fbeaf2;padding-block:26px}
 const $=i=>document.getElementById(i),demo=window.PREDOGLED,KEY='cebulice-v1';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const pl=n=>n+' '+(['čebulic','čebulica','čebulici','čebulice','čebulice'][n%100]||'čebulic');
+const pak=n=>n+' '+(['paketov','paket','paketa','paketi','paketi'][n%100]||'paketov');
 const uid=()=>'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
 // Risbe: cvet na steblu, izhodišče (0,0) je sredina cveta.
 const petals=(n,d)=>Array.from({length:n},(_,i)=>`<g transform="rotate(${i*360/n})">${d}</g>`).join('');
@@ -98,12 +99,12 @@ const chosen=()=>P.filter(p=>cart[p.id]>0);
 const set=(id,n)=>{if(busy)return;const p=P.find(p=>p.id===id);n=Math.max(0,Math.min(p.zaloga,Math.floor(+n)||0));if(n)cart[id]=n;else delete cart[id];$('msg').textContent='';order=uid();sync();save()};
 const load=d=>{P=d.izdelki.map(p=>p.zaloga==null?{...p,neznana:true,zaloga:demo?10:0}:p);const c={};for(const p of P){const n=Math.min(p.zaloga,Math.floor(cart[p.id])||0);if(n>0)c[p.id]=n}cart=c;
  $('note').hidden=!demo;$('note').textContent='Predogled strani. Povpraševanja se iz njega ne pošljejo.';
- $('list').innerHTML=P.map(p=>`<article data-id="${esc(p.id)}"><div class="pic">${p.slika?`<img src="${esc(p.slika)}" alt="${esc(p.ime)}" loading="lazy">`:art(p.risba||['tulipan','#d9264a','#ffd3d6'])}</div><h3>${esc(p.ime)}</h3><p>${esc(p.opis||'')}</p><p class="left">${p.neznana?'Količina še ni vpisana':p.zaloga?'Na voljo: '+p.zaloga:'Ni več na voljo'}</p><div class="step"><button data-d="-1" aria-label="Manj: ${esc(p.ime)}">−</button><input id="q-${esc(p.id)}" type="number" inputmode="numeric" min="0" max="${p.zaloga}" aria-label="Količina: ${esc(p.ime)}"><button class="plus" data-d="1" aria-label="Več: ${esc(p.ime)}">+</button></div></article>`).join('');sync()};
+ $('list').innerHTML=P.map(p=>`<article data-id="${esc(p.id)}"><div class="pic">${p.slika?`<img src="${esc(p.slika)}" alt="${esc(p.ime)}" loading="lazy">`:art(p.risba||['tulipan','#d9264a','#ffd3d6'])}</div><h3>${esc(p.ime)}</h3><p>${esc(p.opis||'')}</p><p>V paketu: ${pl(p.vPaketu)}</p><p class="left">${p.neznana?'Količina še ni vpisana':p.zaloga?'Na voljo: '+pak(p.zaloga):'Ni več na voljo'}</p><div class="step"><button data-d="-1" aria-label="Manj: ${esc(p.ime)}">−</button><input id="q-${esc(p.id)}" type="number" inputmode="numeric" min="0" max="${p.zaloga}" aria-label="Število paketov: ${esc(p.ime)}"><button class="plus" data-d="1" aria-label="Več: ${esc(p.ime)}">+</button></div></article>`).join('');sync()};
 const sync=()=>{for(const a of $('list').querySelectorAll('article')){const p=P.find(p=>p.id===a.dataset.id),n=cart[p.id]||0,i=a.querySelector('input'),[m,q]=a.querySelectorAll('button');i.value=n;i.disabled=!p.zaloga;m.disabled=!n;q.disabled=n>=p.zaloga}
- const f=document.activeElement,k=f?.closest?.('#items')&&[f.closest('li').dataset.id,f.dataset.d],c=chosen(),t=c.reduce((s,p)=>s+cart[p.id],0);
+ const f=document.activeElement,k=f?.closest?.('#items')&&[f.closest('li').dataset.id,f.dataset.d],c=chosen(),t=c.reduce((s,p)=>s+cart[p.id],0),kos=c.reduce((s,p)=>s+cart[p.id]*p.vPaketu,0);
  $('items').innerHTML=c.map(p=>`<li data-id="${esc(p.id)}"><b>${esc(p.ime)}</b><div class="row"><div class="step"><button data-d="-1" aria-label="Manj: ${esc(p.ime)}">−</button><b>${cart[p.id]}</b><button class="plus" data-d="1" aria-label="Več: ${esc(p.ime)}"${cart[p.id]>=p.zaloga?' disabled':''}>+</button></div><button class="text" data-d="0" aria-label="Odstrani: ${esc(p.ime)}">Odstrani</button></div></li>`).join('');
  if(k)[...$('items').children].find(l=>l.dataset.id===k[0])?.querySelector(`[data-d="${k[1]}"]`)?.focus();
- $('empty').hidden=t>0;$('clear').hidden=!t;$('sum').textContent=t?'Skupaj: '+pl(t):'';$('send').disabled=!t||busy;$('bar').hidden=!t;$('barN').textContent=pl(t)};
+ $('empty').hidden=t>0;$('clear').hidden=!t;$('sum').textContent=t?`Skupaj: ${pak(t)} (${pl(kos)})`:'';$('send').disabled=!t||busy;$('bar').hidden=!t;$('barN').textContent=pak(t)};
 const click=e=>{const b=e.target.closest('[data-d]');if(!b)return;const id=b.closest('[data-id]').dataset.id,d=+b.dataset.d;set(id,d?(cart[id]||0)+d:0)};
 $('list').addEventListener('click',click);$('items').addEventListener('click',click);
 $('list').addEventListener('change',e=>{if(e.target.matches('input'))set(e.target.closest('article').dataset.id,e.target.value)});
@@ -118,7 +119,7 @@ $('form').addEventListener('submit',async e=>{e.preventDefault();if(busy)return;
  try{if(demo)ok=true;else{const r=await fetch('/api/povprasevanje',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:order,ime,priimek,postavke:c.map(p=>({id:p.id,kolicina:cart[p.id]}))})}),d=await r.json();ok=r.ok;if(!ok){if(d.ponudba)load(d.ponudba);$('msg').textContent=d.napaka}}}
  catch{$('msg').textContent='Povezava ni uspela. Košarica je shranjena, poskusite znova.'}
  busy=false;$('send').textContent='Oddaj povpraševanje';
- if(ok){$('doneT').textContent=demo?'Tako bo videti potrditev':'Povpraševanje je oddano';$('doneP').textContent=demo?'To je predogled, zato povpraševanje ni bilo poslano.':`Hvala, ${ime}. Vaš izbor:`;$('doneL').innerHTML=c.map(p=>`<li class="row"><span>${esc(p.ime)}</span><b>${cart[p.id]}</b></li>`).join('');cart={};order=uid();$('ime').value=$('priimek').value='';save();$('open').hidden=true;$('done').hidden=false;$('done').focus();$('cart').scrollIntoView({block:'nearest'});if(!demo)get()}
+ if(ok){$('doneT').textContent=demo?'Tako bo videti potrditev':'Povpraševanje je oddano';$('doneP').textContent=demo?'To je predogled, zato povpraševanje ni bilo poslano.':`Hvala, ${ime}. Vaš izbor:`;$('doneL').innerHTML=c.map(p=>`<li class="row"><span>${esc(p.ime)}</span><b>${pak(cart[p.id])}</b></li>`).join('');cart={};order=uid();$('ime').value=$('priimek').value='';save();$('open').hidden=true;$('done').hidden=false;$('done').focus();$('cart').scrollIntoView({block:'nearest'});if(!demo)get()}
  sync();save()});
 $('again').onclick=()=>{$('done').hidden=true;$('open').hidden=false;$('list').scrollIntoView()};
 const get=()=>fetch('/api/ponudba').then(r=>{if(!r.ok)throw 0;return r.json()}).then(load).catch(()=>{if(!P.length)$('list').innerHTML='<p>Ponudbe ni bilo mogoče naložiti. Osvežite stran.</p>'});
